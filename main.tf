@@ -1,42 +1,24 @@
 
-# Configure AWS EC2 Instance
-
+# Create an EC2 instance
 resource "aws_instance" "terraform_ec2" {
   ami           = var.ami_id
   instance_type = var.instance_type
 
-  # Use existing AWS Key Pair
+  # Use the existing AWS EC2 key pair
   key_name = "Linux-Key"
+
+  # Add project tags
+  tags = {
+    Name        = var.instance_name
+    Environment = "Dev"
+    ManagedBy   = "Terraform"
+    Project     = "GitHub-Actions-Terraform"
+  }
 
   # Root volume configuration
   root_block_device {
     volume_size = 8
     volume_type = "gp3"
-  }
-
-  # Instance tags
-  tags = {
-    Name        = var.instance_name
-    Environment = "Dev"
-    ManagedBy   = "Terraform"
+    encrypted   = true
   }
 }
-
-# Output EC2 Instance ID
-output "instance_id" {
-  value = aws_instance.terraform_ec2.id
-}
-
-# Output Public IP
-output "public_ip" {
-  value = aws_instance.terraform_ec2.public_ip
-}
-
-# Output Public DNS
-output "public_dns" {
-  value = aws_instance.terraform_ec2.public_dns
-}
-
-
-
-
