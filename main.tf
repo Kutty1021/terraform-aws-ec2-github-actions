@@ -1,11 +1,13 @@
 
 resource "aws_instance" "terraform_ec2" {
-  ami           = "ami-0956c0e8f810294ef"
-  instance_type = "t3.micro"
+  ami           = var.ami_id
+  instance_type = var.instance_type
 
   tags = {
-    Name        = "Terraform-EC2"
+    Name        = var.instance_name
     Environment = "Dev"
     ManagedBy   = "Terraform"
   }
 }
+
+
