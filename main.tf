@@ -11,9 +11,10 @@ resource "aws_instance" "terraform_ec2" {
   key_name = aws_key_pair.terraform_key.key_name
 
   tags = {
-    Name        = var.instance_name
-    Environment = "Dev"
-    ManagedBy   = "Terraform"
+  Name        = var.instance_name
+  Environment = "Dev"
+  ManagedBy   = "Terraform"
+  Project     = "GitHub-Actions"
   }
 }
 
